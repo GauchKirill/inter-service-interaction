@@ -1,0 +1,44 @@
+[project]
+name = "fizbuild"
+version = "0.1.0"
+description = "ФизBuild — синхронная проверка сдач через REST"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.116,<1",
+    "httpx>=0.28,<1",
+    "pydantic>=2.11,<3",
+    "python-multipart>=0.0.20,<1",
+    "uvicorn>=0.35,<1",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.17,<3",
+    "pytest>=8.4,<10",
+    "pytest-cov>=7.0,<9",
+    "ruff>=0.12,<1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["e2e: три процесса Uvicorn и HTTP на loopback"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+patch = ["subprocess"]
+sigterm = true
